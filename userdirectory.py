@@ -1,19 +1,19 @@
 import requests
 def get_random_users(count):
 
-#using oublic API
+#using public API
     url = f"https://randomuser.me/api/?results={count}"
     response = requests.get(url)
 
 # getting data from json
-    data = response.json()
+    userdata = response.json()
     users = []
 
-    for user in data["results"]:
+    for i in userdata["results"]:
         user_info = {
-                    "name": user["name"]["first"] + " " + user["name"]["last"],
-                    "email": user["email"],
-                    "country": user["location"]["country"]
+                    "name": i["name"]["first"] + " " + i["name"]["last"],
+                    "email": i["email"],
+                    "country": i["location"]["country"]
                 }
 
 #add to the users list
@@ -21,5 +21,5 @@ def get_random_users(count):
     return users
 #getting 2 random users
 users = get_random_users(2)
-for user in users:
-    print(user)
+for i in users:
+    print(i)
