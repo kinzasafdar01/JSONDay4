@@ -1,11 +1,10 @@
 import requests
-
-
 def get_random_users(count):
 
     if count <= 0:
         print("Count must be greater than 0")
         return []
+
     url = f"https://randomuser12.me/api/?results={count}"
 
     try:
@@ -25,11 +24,42 @@ def get_random_users(count):
             })
 
         return users
-
     except requests.exceptions.RequestException:
-        print("Failed to fetch users.")
+        print("user fetching failed")
         return []
     
 users = get_random_users(2)
 for i in users:
     print(i)
+
+#Part3 Creating data
+def create_post(title, body, user_id):
+    url = "https://jsonplaceholder.typicode.com/posts"
+    post = {
+
+        "title": title,
+        "body": body,
+        "userId": user_id
+    }
+
+    try:
+        response = requests.post(
+            url,
+            json=post,
+        )
+
+        if response.status_code == 201:
+            print("Post created successfully")
+            return response.json()
+        else:
+            print("Post creation failed")
+
+    except requests.exceptions.Timeout:
+        print("Request timed out")
+    return None
+postt = create_post(
+    "submitting post request",
+    "JSON integration",
+    2
+)
+print(postt)
