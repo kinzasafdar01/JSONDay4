@@ -1,25 +1,35 @@
 import requests
+
+
 def get_random_users(count):
 
-#using public API
-    url = f"https://randomuser.me/api/?results={count}"
-    response = requests.get(url)
+    if count <= 0:
+        print("Count must be greater than 0")
+        return []
+    url = f"https://randomuser12.me/api/?results={count}"
 
-# getting data from json
-    userdata = response.json()
-    users = []
+    try:
+        response = requests.get(url, timeout=5)
 
-    for i in userdata["results"]:
-        user_info = {
-                    "name": i["name"]["first"] + " " + i["name"]["last"],
-                    "email": i["email"],
-                    "country": i["location"]["country"]
-                }
+#checking HTTP errors
+        response.raise_for_status()
+#getting json data
+        userdata = response.json()
+        users = []
 
-#add to the users list
-        users.append(user_info)
-    return users
-#getting 2 random users
+        for i in userdata["results"]:
+            users.append({
+                "name": i["name"]["first"] + " " + i["name"]["last"],
+                "email": i["email"],
+                "country": i["location"]["country"]
+            })
+
+        return users
+
+    except requests.exceptions.RequestException:
+        print("Failed to fetch users.")
+        return []
+    
 users = get_random_users(2)
 for i in users:
     print(i)
