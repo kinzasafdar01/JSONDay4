@@ -5,7 +5,7 @@ def get_random_users(count):
         print("Count must be greater than 0")
         return []
 
-    url = f"https://randomuser12.me/api/?results={count}"
+    url = f"https://randomuser.me/api/?results={count}"
 
     try:
         response = requests.get(url, timeout=5)
@@ -49,7 +49,7 @@ def create_post(title, body, user_id):
         )
 
         if response.status_code == 201:
-            print("Post created successfully")
+            print("Post created")
             return response.json()
         else:
             print("Post creation failed")
@@ -60,7 +60,7 @@ def create_post(title, body, user_id):
 
 postt = create_post(
     "submitting post request",
-    "JSON integration",
+    "body is: JSON integration",
     2
 )
 print(postt)
