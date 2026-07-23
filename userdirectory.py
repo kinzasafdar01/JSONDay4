@@ -57,9 +57,38 @@ def create_post(title, body, user_id):
     except requests.exceptions.Timeout:
         print("Request timed out")
     return None
+
 postt = create_post(
     "submitting post request",
     "JSON integration",
     2
 )
 print(postt)
+
+#Part4
+while True:
+
+    print("\n1.Get users")
+    print("2.Create Post")
+    print("3. Exit")
+
+    choice = input("Choose option: ")
+    if choice == "1":
+        count = int(input("No. of users? "))
+        users = get_random_users(count)
+        for i in users:
+            print(i)
+
+    elif choice == "2":
+        title = input("Title: ")
+        body = input("Body: ")
+        user_id = int(input("User ID: "))
+        post = create_post(title, body, user_id)
+
+        print(postt)
+
+    elif choice == "3":
+        print("Exit")
+        break
+    else:
+        print("Invalid choice")
